@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState, type DragEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type DragEvent } from "react";
 import { Button, Card, CardHeader, Icon, IconButton, List, ListItem } from "@/components/ui";
 import { CopyButton, EmptyState } from "@/components/widgets";
 import w from "@/components/widgets/widgets.module.css";
 import { useCollection } from "@/hooks/usePersistentState";
+import { useShortcutLabel } from "@/hooks/useShortcutLabel";
 import { cx } from "@/lib/cx";
 import { formatDate, toISODate } from "@/lib/date";
 import { downloadFile } from "@/lib/download";
@@ -22,6 +23,34 @@ type State =
   | { phase: "review"; file: string; reading: Reading; snippets: Snippets };
 
 const ACCEPT = "application/pdf,image/*";
+const readable = (type: string) => type.startsWith("image/") || type === "application/pdf";
+
+/** Screenshots come off the clipboard as "image.png": name them by when they were pasted instead. */
+function pastedName(type: string) {
+  const now = new Date();
+  const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map((n) => String(n).padStart(2, "0")).join(".");
+  return `Pasted ${toISODate(now)} ${time}.${type.split("/")[1] ?? "png"}`;
+}
+
+/** The first image or PDF in a paste: a screenshot, a copied image, or a file copied in Finder/Explorer. */
+function fromPaste(files: readonly File[]) {
+  const file = files.find((f) => readable(f.type));
+  if (!file) return undefined;
+  return /^image\.\w+$/.test(file.name) || !file.name ? new File([file], pastedName(file.type), { type: file.type }) : file;
+}
+
+/** The Paste button: the async clipboard only holds images (not copied files), and the browser may ask first. */
+async function readClipboard(): Promise<File | undefined> {
+  for (const item of await navigator.clipboard.read()) {
+    const type = item.types.find(readable);
+    if (type) return new File([await item.getType(type)], pastedName(type), { type });
+  }
+  return undefined;
+}
+
+/** Pastes meant for a text field (the command bar, an amount) are left alone. */
+const isTyping = (target: EventTarget | null) =>
+  target instanceof Element && Boolean(target.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']"));
 
 /** Work › Scanner: drop an SPKTNP (PDF or photo/scan), check the values, keep a table of them. */
 export function Scanner() {
@@ -77,6 +106,34 @@ export function Scanner() {
 function Upload({ reading, onFile }: { reading: { file: string; progress: Progress | null } | null; onFile: (file?: File) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
+  const pasteKey = useShortcutLabel("V");
+
+  // Ctrl/⌘ V anywhere on the page reads what's on the clipboard.
+  const onPaste = useEffectEvent((event: ClipboardEvent) => {
+    if (reading || event.defaultPrevented || isTyping(event.target)) return;
+    event.preventDefault();
+    const file = fromPaste([...(event.clipboardData?.files ?? [])]);
+    if (file) onFile(file);
+    else showToast({ message: "No image or PDF on the clipboard. Copy a screenshot, photo or file of the letter first." });
+  });
+  useEffect(() => {
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+  }, []);
+
+  async function pasteButton() {
+    if (!navigator.clipboard?.read) {
+      showToast({ message: `This browser can’t read the clipboard from a button. Press ${pasteKey} instead.` });
+      return;
+    }
+    try {
+      const file = await readClipboard();
+      if (file) onFile(file);
+      else showToast({ message: `No image on the clipboard. Copy a screenshot or photo first, or press ${pasteKey} for a copied file.` });
+    } catch {
+      showToast({ message: `Couldn’t open the clipboard. Press ${pasteKey} instead.` });
+    }
+  }
 
   function drop(event: DragEvent) {
     event.preventDefault();
@@ -108,10 +165,17 @@ function Upload({ reading, onFile }: { reading: { file: string; progress: Progre
           <>
             <Icon name="document_scanner" size={36} className={s.dropIcon} />
             <p className="text-headline">Drop an SPKTNP here</p>
-            <p className={cx("text-subheadline", s.muted)}>PDF, scan or photo. It’s read on this device; nothing is uploaded.</p>
-            <Button icon="upload_file" onClick={() => input.current?.click()}>
-              Choose file
-            </Button>
+            <p className={cx("text-subheadline", s.muted)}>
+              PDF, scan or photo, or paste a screenshot with {pasteKey}. It’s read on this device; nothing is uploaded.
+            </p>
+            <div className={s.dropActions}>
+              <Button icon="upload_file" onClick={() => input.current?.click()}>
+                Choose file
+              </Button>
+              <Button variant="tonal" icon="content_paste" onClick={pasteButton}>
+                Paste
+              </Button>
+            </div>
             <input
               ref={input}
               type="file"

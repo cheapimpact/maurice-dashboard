@@ -1,22 +1,14 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { Icon, IconButton } from "@/components/ui";
 import { openOverlay } from "@/hooks/useOverlay";
+import { useShortcutLabel } from "@/hooks/useShortcutLabel";
 import { cx } from "@/lib/cx";
 import s from "./AppShell.module.css";
 
-const noop = () => () => {};
-const isApple = () => /Mac|iPhone|iPad/.test(navigator.platform);
-
-/** "⌘K" on Apple devices, "Ctrl K" elsewhere (and during server render). */
-function useShortcutLabel() {
-  return useSyncExternalStore(noop, () => (isApple() ? "⌘K" : "Ctrl K"), () => "Ctrl K");
-}
-
 /** Sidebar search field that opens the command bar. */
 export function SearchField() {
-  const shortcut = useShortcutLabel();
+  const shortcut = useShortcutLabel("K");
   return (
     <button type="button" className={cx("text-subheadline", s.search)} onClick={() => openOverlay("command")}>
       <Icon name="search" size={18} />

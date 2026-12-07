@@ -68,8 +68,8 @@ const MONTH = `(${MONTHS.join("|")})`;
 const AMOUNT = /\d{1,3}(?:[.,]\d{3})*[.,]\d{2}(?!\d)/g;
 const AMOUNT_ONE = new RegExp(AMOUNT.source);
 
-/** "250,000.00" or "0.00" as read becomes "250.000,00" / "0,00", like the letter prints them. */
-function cleanAmount(text: string) {
+/** "250.000,00", "250,000.00" or "0,00" as read (or typed) becomes plain digits: "250000" / "0". */
+export function cleanAmount(text: string) {
   const value = parseRupiah(text);
   return value === null ? "" : formatRupiah(value);
 }
@@ -248,9 +248,6 @@ const HEADER = [
   "File",
 ];
 
-/** Plain numbers for spreadsheets: 1234567 or 1234567.5 (no thousands separators). */
-const plain = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
-
 function cells(record: SpktnpRecord) {
   return [
     record.nomor,
@@ -259,7 +256,7 @@ function cells(record: SpktnpRecord) {
     record.npwp ? `="${record.npwp}"` : "",
     record.lhpuNomor,
     record.lhpuTanggal,
-    ...TAX_ROWS.flatMap((row) => record.amounts[row.key].map(plain)),
+    ...TAX_ROWS.flatMap((row) => record.amounts[row.key].map(formatRupiah)),
     record.file,
   ];
 }

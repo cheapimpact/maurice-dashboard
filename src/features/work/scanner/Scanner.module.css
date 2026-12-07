@@ -11,7 +11,7 @@
   text-align: center;
   transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
-.drop > :global(button) { margin-top: 8px; }
+.dropActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 .over { border-color: var(--color-accent); background: var(--color-accent-soft); }
 .dropIcon { color: var(--color-accent); }
 
@@ -53,14 +53,20 @@
 .table th,
 .table td { padding: 4px 0; text-align: left; font-weight: 400; }
 .table thead th { padding-bottom: 6px; color: var(--color-label-2); font-weight: 500; }
-.table thead th:not(:first-child) { text-align: right; padding-right: 10px; }
+/* Lined up with the amounts, which sit left of their copy buttons. */
+.table thead th:not(:first-child) { text-align: right; padding-right: 42px; }
 .table tbody th { padding-right: 12px; white-space: nowrap; }
 .table td { padding-left: 8px; }
 .totalRow th,
 .totalRow .amount { font-weight: 600; }
 .totalRow > * { border-top: 1px solid var(--color-separator); padding-top: 8px; }
 
+.amountCell { display: flex; align-items: center; gap: 2px; }
+.copy { flex: none; width: 30px; height: 30px; color: var(--color-label-2); }
+
 .amount {
+  flex: 1;
+  min-width: 0;
   width: 100%;
   height: 34px;
   padding: 0 10px;
@@ -83,8 +89,14 @@
 
 @media (max-width: 480px) {
   .pair { grid-template-columns: minmax(0, 1fr); }
-  .table tbody th { white-space: normal; }
-  .table td { padding-left: 6px; }
+  /* On a phone each row's label sits on its own line, so the two amounts get the full width. */
+  .table thead tr,
+  .table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+  .table thead th:first-child { display: none; }
+  .table thead th:not(:first-child) { padding-right: 38px; }
+  .table tbody th:first-child { grid-column: 1 / -1; width: auto; padding: 8px 0 2px; white-space: normal; }
+  .table td { padding: 2px 0; }
+  .totalRow > td { border-top: 0; padding-top: 2px; }
   .amount { padding: 0 6px; }
 }
 .amountEmpty { box-shadow: inset 0 0 0 1px var(--color-red-text); }

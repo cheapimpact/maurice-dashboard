@@ -3,10 +3,11 @@ import { LOCALE } from "./date";
 /** Numbers in the app's locale with at most one decimal, e.g. 72.5. */
 export const formatNumber = (n: number) => n.toLocaleString(LOCALE, { maximumFractionDigits: 1 });
 
-const rupiah = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-/** Indonesian money format, as printed on tax letters: 1.234.567,00 */
-export const formatRupiah = (n: number) => rupiah.format(n);
+/**
+ * Rupiah as plain digits, no thousands or decimal separators: 1234567.
+ * Tax letters print whole rupiah (always ",00"), so this rounds to the rupiah.
+ */
+export const formatRupiah = (n: number) => String(Math.round(n));
 
 /**
  * Reads an amount typed or OCR'd the Indonesian way: "1.234.567,00", "1234567", "1.234.567".

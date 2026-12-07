@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { IconButton } from "@/components/ui";
 
-export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
+type CopyButtonProps = { text: string; label?: string; className?: string; disabled?: boolean };
+
+export function CopyButton({ text, label = "Copy", className, disabled }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -16,5 +18,13 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
     }
   }
 
-  return <IconButton icon={copied ? "check" : "content_copy"} label={copied ? "Copied" : label} onClick={copy} />;
+  return (
+    <IconButton
+      icon={copied ? "check" : "content_copy"}
+      label={copied ? "Copied" : label}
+      className={className}
+      disabled={disabled}
+      onClick={copy}
+    />
+  );
 }

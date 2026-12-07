@@ -4,7 +4,7 @@
  */
 export const ICONS = [
   "add", "arrow_back", "arrow_forward", "bolt", "brightness_auto", "calendar_month", "check",
-  "document_scanner",
+  "document_scanner", "content_paste",
   "checklist", "chevron_left", "chevron_right", "close", "content_copy", "dark_mode",
   "delete", "description", "directions_run", "download", "event", "expand_more", "flag",
   "folder", "home", "info", "light_mode", "location_on", "menu_book", "mic",

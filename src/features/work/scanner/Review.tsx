@@ -3,9 +3,10 @@
 
 import { useState } from "react";
 import { Button, Card, CardHeader, Icon, TextField } from "@/components/ui";
+import { CopyButton } from "@/components/widgets";
 import { cx } from "@/lib/cx";
 import type { Crop } from "./ocr";
-import { checkTotals, isEmptyAmount, TAX_ROWS, type Draft, type DraftField, type Reading, type TaxKey } from "./spktnp";
+import { checkTotals, cleanAmount, isEmptyAmount, TAX_ROWS, type Draft, type DraftField, type Reading, type TaxKey } from "./spktnp";
 import s from "./Scanner.module.css";
 
 /** Crops of the scan to compare the guesses with. */
@@ -73,6 +74,7 @@ export function Review({ file, reading, snippets, onSave, onDiscard }: ReviewPro
           {field("lhpuTanggal", "Tanggal LHPU", "date")}
         </div>
 
+        <Snippet crop={snippets.table} alt="The table, as scanned" />
         <table className={s.table}>
           <thead className="text-footnote">
             <tr>
@@ -87,17 +89,26 @@ export function Review({ file, reading, snippets, onSave, onDiscard }: ReviewPro
                 <th scope="row" className="text-subheadline">
                   {row.label.replaceAll("/", "/\u200B")}
                 </th>
-                {([0, 1] as const).map((column) => (
-                  <td key={column}>
-                    <input
-                      className={cx("text-subheadline", "tabular", s.amount, isEmptyAmount(draft.amounts[row.key][column]) && s.amountEmpty)}
-                      inputMode="decimal"
-                      aria-label={`${row.label}, ${column === 0 ? "kekurangan" : "kelebihan"}`}
-                      value={draft.amounts[row.key][column]}
-                      onChange={(e) => setAmount(row.key, column, e.target.value)}
-                    />
-                  </td>
-                ))}
+                {([0, 1] as const).map((column) => {
+                  const value = draft.amounts[row.key][column];
+                  const name = `${row.label}, ${column === 0 ? "kekurangan" : "kelebihan"}`;
+                  return (
+                    <td key={column}>
+                      <div className={s.amountCell}>
+                        <input
+                          className={cx("text-subheadline", "tabular", s.amount, isEmptyAmount(value) && s.amountEmpty)}
+                          inputMode="numeric"
+                          aria-label={name}
+                          value={value}
+                          onChange={(e) => setAmount(row.key, column, e.target.value)}
+                          // Typed or pasted "1.234.567,00" becomes 1234567 once you leave the cell.
+                          onBlur={(e) => setAmount(row.key, column, cleanAmount(e.target.value))}
+                        />
+                        <CopyButton className={s.copy} text={cleanAmount(value)} label={`Copy ${name}`} disabled={isEmptyAmount(value)} />
+                      </div>
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>
@@ -107,7 +118,6 @@ export function Review({ file, reading, snippets, onSave, onDiscard }: ReviewPro
           <Icon name={check.ok ? "check" : "warning"} size={16} />
           {check.ok ? "Rows 1–8 add up to Jumlah Tagihan." : check.message}
         </p>
-        {!check.ok && <Snippet crop={snippets.table} alt="The table, as scanned" />}
 
         <div className={s.actions}>
           <Button variant="text" onClick={onDiscard}>

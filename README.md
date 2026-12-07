@@ -21,7 +21,7 @@ npm run avatar   # re-crop Maurice's face from assets/maurice-source.webp into t
 - **Automation › Launchers**: one click opens a set of sites in a chosen Chrome profile (optionally Incognito) on the computer running Maurice.
   Recipes live in `src/features/automation/data.ts` (profile by its display name, e.g. `clod`); they also show up in Ctrl/⌘ K.
   Runs only when Maurice is opened on that computer (`localhost`), and only recipes from that file can run.
-- **Work › Scanner**: drop an SPKTNP (PDF, scan or photo) and it reads Nomor, Tanggal, NPWP, the LHPU number and date,
+- **Work › Scanner**: drop an SPKTNP (PDF, scan or photo), or paste a screenshot or copied file with Ctrl/⌘ V, and it reads Nomor, Tanggal, NPWP, the LHPU number and date,
   and the whole Kekurangan/Kelebihan table. OCR runs in the browser (Tesseract.js, PDF.js); the letter never leaves the
   device, only the OCR engine and its Indonesian/English data are downloaded once from jsDelivr.
   Handwritten parts (the numbers and the day) are shown next to a crop of the scan to check, and rows 1–8 are checked
