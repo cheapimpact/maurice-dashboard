@@ -7,9 +7,11 @@ import { useCollection } from "@/hooks/usePersistentState";
 import type { ISODate } from "@/lib/date";
 import { GOAL_BOARD, RUNS_KEY, RUNS_SEED, type RunEvent } from "./body/data";
 import { VIDEO_BOARD } from "./craft/data";
-import { WORK_KEY, WORK_SEED, type WorkEntry } from "./work/data";
+import { formatRupiah } from "@/lib/number";
+import { SPKTNP_KEY, SPKTNP_SEED, WORK_KEY, WORK_SEED, type WorkEntry } from "./work/data";
+import type { SpktnpRecord } from "./work/scanner/spktnp";
 
-export type RecordKind = "work" | "video" | "goal" | "race";
+export type RecordKind = "work" | "letter" | "video" | "goal" | "race";
 
 /** One searchable, possibly dated thing from any screen, normalized for search, reminders and the briefing. */
 export type AppRecord = {
@@ -48,6 +50,7 @@ export function useRecords(): AppRecord[] {
   const videos = useCollection<KanbanCard>(VIDEO_BOARD.storageKey, VIDEO_BOARD.seed).items;
   const goals = useCollection<KanbanCard>(GOAL_BOARD.storageKey, GOAL_BOARD.seed).items;
   const races = useCollection<RunEvent>(RUNS_KEY, RUNS_SEED).items;
+  const letters = useCollection<SpktnpRecord>(SPKTNP_KEY, SPKTNP_SEED).items;
 
   return useMemo(() => {
     const [video, goal] = BOARDS;
@@ -61,6 +64,15 @@ export function useRecords(): AppRecord[] {
         due: entry.deadline,
         href: hrefFor("work/calendar"),
       })),
+      ...letters.map((letter): AppRecord => ({
+        key: `letter:${letter.id}`,
+        kind: "letter",
+        title: letter.nomor || letter.file,
+        detail: `SPKTNP · Rp ${formatRupiah(letter.amounts.total[0])}`,
+        date: letter.tanggal || undefined,
+        due: false,
+        href: hrefFor("work/scanner"),
+      })),
       ...cardRecords(video.kind, video.label, video.board, video.href, videos),
       ...cardRecords(goal.kind, goal.label, goal.board, goal.href, goals),
       ...races.map((race): AppRecord => ({
@@ -73,5 +85,5 @@ export function useRecords(): AppRecord[] {
         href: hrefFor("body/races"),
       })),
     ];
-  }, [work, videos, goals, races]);
+  }, [work, letters, videos, goals, races]);
 }

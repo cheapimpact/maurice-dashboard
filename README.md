@@ -11,7 +11,7 @@ npm run avatar   # re-crop Maurice's face from assets/maurice-source.webp into t
 
 ## Features
 
-- **Ctrl/⌘ K**: search every page and record (work entries, videos, goals, races), or type to add a video idea, a goal, a work log, or a weight like `72.4`.
+- **Ctrl/⌘ K**: search every page and record (work entries, SPKTNP letters, videos, goals, races), or type to add a video idea, a goal, a work log, or a weight like `72.4`.
 - **Boards** (Video Production, Body board): drag cards to move or reorder them (long-press on touch), or focus a card and use Alt+arrow keys.
   Click a card for its details: notes, due date, priority (`!`, `!!`, `!!!`), tags and subtasks. Quick add at the bottom of a column takes `#tags`.
   Search and tag chips filter the board; click a column's count to set a WIP limit. A card's sheet has its own link (`#card=<id>`).
@@ -21,6 +21,12 @@ npm run avatar   # re-crop Maurice's face from assets/maurice-source.webp into t
 - **Automation › Launchers**: one click opens a set of sites in a chosen Chrome profile (optionally Incognito) on the computer running Maurice.
   Recipes live in `src/features/automation/data.ts` (profile by its display name, e.g. `clod`); they also show up in Ctrl/⌘ K.
   Runs only when Maurice is opened on that computer (`localhost`), and only recipes from that file can run.
+- **Work › Scanner**: drop an SPKTNP (PDF, scan or photo) and it reads Nomor, Tanggal, NPWP, the LHPU number and date,
+  and the whole Kekurangan/Kelebihan table. OCR runs in the browser (Tesseract.js, PDF.js); the letter never leaves the
+  device, only the OCR engine and its Indonesian/English data are downloaded once from jsDelivr.
+  Handwritten parts (the numbers and the day) are shown next to a crop of the scan to check, and rows 1–8 are checked
+  against Jumlah Tagihan. Saved letters stay in the browser: copy the table to paste into Excel/Sheets, or download a CSV.
+  The template lives in `src/features/work/scanner/spktnp.ts`.
 
 ## Adding a menu
 

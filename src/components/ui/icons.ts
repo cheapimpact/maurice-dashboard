@@ -4,12 +4,13 @@
  */
 export const ICONS = [
   "add", "arrow_back", "arrow_forward", "bolt", "brightness_auto", "calendar_month", "check",
+  "document_scanner",
   "checklist", "chevron_left", "chevron_right", "close", "content_copy", "dark_mode",
   "delete", "description", "directions_run", "download", "event", "expand_more", "flag",
   "folder", "home", "info", "light_mode", "location_on", "menu_book", "mic",
   "monitor_weight", "movie", "notifications", "open_in_new", "palette", "play_arrow", "restart_alt",
   "schedule", "search", "settings", "today", "trending_down", "trending_flat", "trending_up",
-  "upload", "verified", "view_kanban", "warning", "work",
+  "upload", "upload_file", "verified", "view_kanban", "warning", "work",
 ] as const;
 
 export type IconName = (typeof ICONS)[number];

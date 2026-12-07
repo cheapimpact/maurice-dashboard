@@ -24,7 +24,13 @@ import s from "./CommandBar.module.css";
 type Command = { id: string; label: string; detail?: string; icon: IconName; run: () => void };
 type Group = { label: string; commands: Command[] };
 
-const KIND_ICON: Record<RecordKind, IconName> = { work: "work", video: "movie", goal: "flag", race: "directions_run" };
+const KIND_ICON: Record<RecordKind, IconName> = {
+  work: "work",
+  letter: "description",
+  video: "movie",
+  goal: "flag",
+  race: "directions_run",
+};
 const WEIGHT = /^(\d{2,3}(?:[.,]\d{1,2})?)\s*(?:kg)?$/i;
 
 const PAGES = [

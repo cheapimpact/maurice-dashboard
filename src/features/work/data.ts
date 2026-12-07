@@ -1,4 +1,5 @@
 import type { Field } from "@/components/widgets";
+import type { SpktnpRecord } from "./scanner/spktnp";
 
 export const WORK_CATEGORIES = ["Document validation", "Re-examination", "Meeting", "Admin", "Other"] as const;
 
@@ -24,3 +25,7 @@ export const WORK_FIELDS: readonly Field[] = [
 
 /** Column order the Google Sheet should use, so it can be imported later without mapping. */
 export const SHEET_COLUMNS = ["Date", "Activity", "Category", "Deadline (Yes/No)", "Note"] as const;
+
+/** SPKTNP letters read by the scanner, one row each. */
+export const SPKTNP_KEY = "work.spktnp";
+export const SPKTNP_SEED: readonly SpktnpRecord[] = [];
