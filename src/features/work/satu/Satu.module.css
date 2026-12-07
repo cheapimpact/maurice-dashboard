@@ -1,0 +1,66 @@
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.muted { color: var(--color-label-2); }
+
+/* Tokens and ID lists are long digit/letter runs: monospace keeps them readable. */
+.token textarea,
+.mono textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.token textarea { word-break: break-all; }
+
+.list { display: grid; gap: 8px; }
+.listActions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }
+.headerActions { display: flex; align-items: center; }
+
+.running { display: flex; align-items: center; gap: 12px; }
+.progress {
+  flex: 1;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--color-fill-3);
+  accent-color: var(--color-accent);
+}
+.progress::-webkit-progress-bar { background: var(--color-fill-3); }
+.progress::-webkit-progress-value { background: var(--color-accent); transition: width var(--dur) var(--ease); }
+.progress::-moz-progress-bar { background: var(--color-accent); }
+
+.error { color: var(--color-red-text); }
+
+/* ── Results ─────────────────────────────────────────── */
+.tableWrap { overflow-x: auto; margin-inline: -4px; padding-inline: 4px; }
+.table { width: 100%; min-width: 640px; border-collapse: collapse; }
+.table th,
+.table td { padding: 8px 12px 8px 0; text-align: left; vertical-align: top; }
+.table thead th { color: var(--color-label-2); font-weight: 500; border-bottom: 1px solid var(--color-separator); }
+.table tbody tr + tr td { border-top: 1px solid var(--color-separator); }
+.table td:first-child { white-space: nowrap; }
+.noted td { color: var(--color-label-2); }
+.noted td:nth-child(2) { color: var(--color-orange-text); }
+
+/* ── Group result ────────────────────────────────────── */
+.result {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-fill-4);
+  box-shadow: inset 0 0 0 1px var(--color-separator);
+}
+.result > p { color: var(--color-green); }
+.resultFailed > p { color: var(--color-red-text); }
+.response {
+  max-height: 240px;
+  margin: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--color-label-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (max-width: 480px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}

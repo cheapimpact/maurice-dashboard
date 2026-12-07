@@ -10,10 +10,11 @@ export const SECTIONS = [
     slug: "work",
     label: "Work",
     icon: "work",
-    description: "Daily work log, deadlines and SPKTNP letters at Dit Audit BC",
+    description: "Daily work log, deadlines, SPKTNP letters and SATU tools at Dit Audit BC",
     subs: [
       { slug: "calendar", label: "Calendar", icon: "calendar_month", description: "Log what you did each day and flag deadlines" },
       { slug: "scanner", label: "Scanner", icon: "document_scanner", description: "Read SPKTNP letters into a table" },
+      { slug: "satu", label: "SATU", icon: "badge", description: "Look up employees by NIP and create Nadine groups" },
     ],
   },
   {

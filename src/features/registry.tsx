@@ -10,6 +10,7 @@ import { Release } from "./craft/Release";
 import { Research } from "./craft/Research";
 import { ScriptVo } from "./craft/ScriptVo";
 import { StyleGuide } from "./craft/StyleGuide";
+import { Satu } from "./work/satu/Satu";
 import { Scanner } from "./work/scanner/Scanner";
 import { WorkCalendar } from "./work/WorkCalendar";
 
@@ -17,6 +18,7 @@ import { WorkCalendar } from "./work/WorkCalendar";
 export const FEATURES = {
   "work/calendar": WorkCalendar,
   "work/scanner": Scanner,
+  "work/satu": Satu,
   "craft/production": Production,
   "craft/script-vo": ScriptVo,
   "craft/style": StyleGuide,

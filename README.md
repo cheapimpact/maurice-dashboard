@@ -27,6 +27,11 @@ npm run avatar   # re-crop Maurice's face from assets/maurice-source.webp into t
   Handwritten parts (the numbers and the day) are shown next to a crop of the scan to check, and rows 1–8 are checked
   against Jumlah Tagihan. Saved letters stay in the browser: copy the table to paste into Excel/Sheets, or download a CSV.
   The template lives in `src/features/work/scanner/spktnp.ts`.
+- **Work › SATU**: the SATU Kemenkeu tools from `satu.py`: look up employees by NIP (HRIS: nama, pangkat, eselon,
+  kode organisasi, satker) and create Nadine recipient groups by ID Pegawai or IDORG. Paste a column from Excel or
+  choose an .xlsx/.csv; lookup results copy to Excel or download as CSV, and can become a personal group in one click.
+  Paste the Bearer token from your SATU session; it and the results stay only while the page is open.
+  Needs `SATU_GATEWAY_KEY` in `.env.local`, and runs only when Maurice is opened on this computer (`localhost`).
 
 ## Adding a menu
 
