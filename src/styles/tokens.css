@@ -1,0 +1,40 @@
+/* Non-color tokens, Apple-style: SF type scale, continuous-looking radii, soft shadows. */
+:root {
+  /* SF Pro on Apple devices, Inter everywhere else */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", var(--font-inter), system-ui, sans-serif;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 1px rgb(0 0 0 / 0.04);
+  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 20px 50px rgb(0 0 0 / 0.18), 0 4px 12px rgb(0 0 0 / 0.08);
+
+  --blur: saturate(180%) blur(20px);
+
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 400ms;
+}
+
+/* Text styles (iOS Dynamic Type "Large" sizes). Use these instead of ad-hoc font sizes. */
+.text-large-title    { font: 700 34px/41px var(--font-display); letter-spacing: -0.022em; }
+.text-title-1        { font: 700 28px/34px var(--font-display); letter-spacing: -0.02em; }
+.text-title-2        { font: 700 22px/28px var(--font-display); letter-spacing: -0.017em; }
+.text-title-3        { font: 600 20px/25px var(--font-display); letter-spacing: -0.015em; }
+.text-headline       { font: 600 17px/22px var(--font-sans); letter-spacing: -0.012em; }
+.text-body           { font: 400 17px/22px var(--font-sans); letter-spacing: -0.012em; }
+.text-callout        { font: 400 16px/21px var(--font-sans); letter-spacing: -0.01em; }
+.text-subheadline    { font: 400 15px/20px var(--font-sans); letter-spacing: -0.008em; }
+.text-subheadline-em { font: 600 15px/20px var(--font-sans); letter-spacing: -0.008em; }
+.text-footnote       { font: 400 13px/18px var(--font-sans); letter-spacing: -0.004em; }
+.text-caption-em     { font: 600 12px/16px var(--font-sans); letter-spacing: 0; }
+.text-caption-2      { font: 500 11px/13px var(--font-sans); letter-spacing: 0.005em; }

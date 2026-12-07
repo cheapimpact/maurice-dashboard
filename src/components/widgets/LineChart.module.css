@@ -1,0 +1,37 @@
+.wrap { position: relative; min-height: 240px; }
+.svg { display: block; overflow: visible; touch-action: pan-y; }
+.svg:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; border-radius: 4px; }
+
+.grid { stroke: var(--color-separator); stroke-width: 1; }
+.axis { fill: var(--color-label-2); }
+.reference { stroke: var(--color-label-2); stroke-width: 1; }
+
+.line {
+  fill: none;
+  stroke: var(--color-purple);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.dot {
+  fill: var(--color-purple);
+  stroke: var(--color-surface);
+  stroke-width: 2;
+}
+.endLabel { fill: var(--color-label); }
+.crosshair { stroke: var(--color-label-3); stroke-width: 1; }
+
+.tooltip {
+  position: absolute;
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: var(--blur);
+}

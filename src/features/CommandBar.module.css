@@ -1,0 +1,61 @@
+/* Spotlight-style command bar: one field, grouped results, accent highlight on the active row. */
+.dialog {
+  width: min(600px, calc(100vw - 24px));
+  max-height: min(520px, calc(100dvh - 96px));
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-elevated);
+  color: var(--color-label);
+  box-shadow: var(--shadow-lg), 0 0 0 0.5px var(--color-separator);
+  overflow: hidden;
+}
+.dialog[open] { display: flex; flex-direction: column; animation: pop var(--dur) var(--ease-out); }
+.dialog::backdrop { background: rgb(0 0 0 / 0.18); }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  height: 56px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--color-separator);
+  color: var(--color-label-2);
+}
+.field input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--color-label); outline: none; }
+.field input::placeholder { color: var(--color-label-3); }
+
+.list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 8px 8px; }
+.groupLabel { padding: 10px 10px 4px; color: var(--color-label-2); }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.icon { color: var(--color-accent); }
+.label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.detail { margin-left: auto; padding-left: 8px; flex-shrink: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-label-2); }
+.option[aria-selected="true"] { background: var(--color-accent); color: var(--color-on-accent); }
+.option[aria-selected="true"] .icon,
+.option[aria-selected="true"] .detail { color: rgb(255 255 255 / 0.82); }
+
+.footer { display: flex; gap: 16px; flex-shrink: 0; padding: 8px 18px; border-top: 1px solid var(--color-separator); color: var(--color-label-3); }
+
+/* Touch screens have no arrow keys; phones get the full height for results. */
+@media (hover: none) {
+  .footer { display: none; }
+}
+@media (max-width: 839px) {
+  .dialog { margin-top: calc(8px + env(safe-area-inset-top)); }
+  .detail { display: none; }
+}

@@ -1,0 +1,5 @@
+.section { display: grid; gap: 10px; }
+.section + .section { padding-top: 16px; border-top: 1px solid var(--color-separator); }
+.sectionTitle { color: var(--color-label-2); text-transform: uppercase; letter-spacing: 0.02em; }
+.note { color: var(--color-label-2); text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }

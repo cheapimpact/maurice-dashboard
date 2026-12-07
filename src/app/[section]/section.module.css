@@ -1,0 +1,7 @@
+.section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.tabs { display: none; }
+
+@media (max-width: 839px) {
+  .tabs { display: block; order: -1; }
+}

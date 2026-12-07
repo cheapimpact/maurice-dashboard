@@ -1,0 +1,185 @@
+/* Reminders-style board: plain lanes, flat cards, quiet controls. */
+
+.root { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+
+/* ── Toolbar: search, tag filter ─────────────────────── */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: min(260px, 100%);
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-fill-3);
+  color: var(--color-label-2);
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+.search:focus-within { box-shadow: 0 0 0 3px var(--color-accent-soft); }
+.search input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--color-label); outline: none; }
+.search input::placeholder { color: var(--color-label-3); }
+.tags { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.matches { display: flex; align-items: center; gap: 4px; color: var(--color-label-2); }
+.clear { padding: 2px 6px; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--color-accent); font: inherit; cursor: pointer; }
+.clear:hover { background: var(--color-fill-4); }
+
+/* ── Board and columns ───────────────────────────────── */
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(264px, 1fr);
+  align-items: start;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 12px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  margin-inline: -16px;
+  padding-inline: 16px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 180px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  scroll-snap-align: start;
+  transition: background var(--dur) var(--ease);
+}
+.column[data-over] { background: var(--color-fill-4); }
+
+.columnHeader { display: flex; align-items: center; gap: 6px; height: 32px; padding-left: 10px; }
+.columnHeader h2 { flex: 1; min-width: 0; }
+.count { padding: 2px 8px; color: var(--color-label-2); }
+.limitButton { border: 0; border-radius: var(--radius-full); background: transparent; cursor: pointer; transition: background var(--dur-fast) var(--ease); }
+.limitButton:hover { background: var(--color-fill-3); }
+.over { color: var(--color-red-text); background: color-mix(in srgb, var(--color-red) 12%, transparent); }
+
+/* Drop line: drawn outside the layout so it never nudges the cards it points between. */
+.cards { position: relative; display: grid; gap: 8px; margin: 0; }
+.cards[data-drop-end]::after,
+.card[data-drop]::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+.cards[data-drop-end]::after { bottom: -6px; }
+.card[data-drop]::before { top: -6px; }
+
+/* ── Card ────────────────────────────────────────────── */
+.card {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px 11px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-label);
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: box-shadow var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+.card:focus-visible { outline-offset: 0; }
+.card[data-dragging] { opacity: 0.35; }
+@media (hover: hover) {
+  .card:hover { box-shadow: var(--shadow-sm), 0 0 0 0.5px var(--color-separator); }
+}
+
+.ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  box-shadow: var(--shadow-lg);
+  cursor: grabbing;
+  will-change: transform;
+}
+.ghost::before { display: none; }
+
+.title { overflow-wrap: anywhere; }
+.doneTitle { color: var(--color-label-2); }
+.priority { color: var(--color-orange-text); }
+.note {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--color-label-2);
+  overflow-wrap: anywhere;
+}
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 2px; color: var(--color-label-2); }
+.metaItem { display: inline-flex; align-items: center; gap: 3px; }
+.overdue { color: var(--color-red-text); }
+.dueToday { color: var(--color-orange-text); }
+
+/* ── Quick add ───────────────────────────────────────── */
+.addRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-label-3);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.addRow:hover { background: var(--color-fill-4); color: var(--color-label-2); }
+.quickAdd {
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-label);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+.quickAdd::placeholder { color: var(--color-label-3); }
+
+/* ── Detail sheet ────────────────────────────────────── */
+.fieldRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.subtasks { display: grid; margin: 0; }
+.subtask { display: flex; align-items: center; gap: 4px; min-height: 40px; padding-left: 4px; }
+.subtask > label { flex: 1; }
+.addTask { display: flex; align-items: center; gap: 12px; height: 40px; padding-left: 5px; color: var(--color-label-3); cursor: text; }
+.addTask input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--color-label); outline: none; }
+.addTask input::placeholder { color: var(--color-label-3); }
+.danger { justify-self: start; margin-left: -10px; color: var(--color-red-text); }
+
+@media (hover: hover) {
+  .subtaskRemove { opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+  .subtask:hover .subtaskRemove,
+  .subtaskRemove:focus-visible { opacity: 1; }
+}
+
+/* While a card is dragged: no text selection, no snapping fighting the auto-scroll. */
+:global(html[data-dragging]),
+:global(html[data-dragging]) * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+:global(html[data-dragging]) .board { scroll-snap-type: none; }
+
+@media (max-width: 480px) {
+  .fieldRow { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 840px) {
+  .board { margin-inline: 0; padding-inline: 0; scroll-snap-type: none; }
+}

@@ -1,0 +1,54 @@
+/* Layout helpers shared by the small widgets. */
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.muted { color: var(--color-label-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.footnote { padding: 0 4px; color: var(--color-label-2); text-wrap: pretty; }
+/* Two lines max, then an ellipsis. */
+.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+/* Empty state: Maurice speaking in a small iMessage bubble. */
+.empty { display: flex; align-items: flex-end; gap: 8px; padding: 4px 0; }
+.bubble {
+  margin: 0;
+  max-width: 34ch;
+  padding: 8px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--color-bubble);
+  color: var(--color-label);
+  text-wrap: pretty;
+}
+
+.stat { gap: 4px; }
+.statLabel { display: flex; align-items: center; gap: 6px; color: var(--color-label-2); }
+.statIcon { color: var(--tint); }
+.statValue {
+  margin-top: 4px;
+  font: 600 22px/28px var(--font-rounded);
+  letter-spacing: -0.012em;
+  color: var(--color-label);
+  overflow-wrap: anywhere;
+}
+
+.checks { display: grid; gap: 12px; margin: 0; }
+.todo { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.todo > :first-child { flex: 1; padding-top: 8px; }
+.inlineForm { display: flex; align-items: center; gap: 8px; }
+.inlineForm > :first-child { flex: 1; }

@@ -1,0 +1,25 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-fill-3);
+  color: var(--color-label);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.withIcon { padding-inline-start: 8px; }
+.selected { background: var(--color-accent); color: var(--color-on-accent); }
+.static {
+  height: 22px;
+  padding-inline: 8px;
+  background: var(--color-fill-4);
+  color: var(--color-label-2);
+  cursor: default;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}

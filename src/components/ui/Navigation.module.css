@@ -1,0 +1,101 @@
+/* ── Sidebar (desktop) ─────────────────────────────── */
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 260px;
+  height: 100dvh;
+  padding: 16px 12px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  background: var(--material-sidebar);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-right: 1px solid var(--color-separator);
+}
+
+.groups { display: grid; gap: 12px; }
+.group { display: grid; gap: 2px; }
+.rows { display: grid; gap: 1px; margin: 0; }
+
+/* Collapsible group: header button with a disclosure chevron, rows fold via grid rows 1fr → 0fr. */
+.groupToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 28px;
+  padding: 0 6px 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-label-2);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.groupToggle:hover { background: var(--color-fill-4); color: var(--color-label); }
+.groupToggle:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -1px; }
+.disclosure { color: var(--color-label-3); }
+/* Like Finder: disclosure chevrons only show while the pointer is over the sidebar. */
+@media (hover: hover) {
+  .disclosure { opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+  .sidebar:hover .disclosure,
+  .groupToggle:focus-visible .disclosure { opacity: 1; }
+}
+.groupToggle[aria-expanded="true"] .disclosure { transform: rotate(90deg); }
+
+.collapse { display: grid; grid-template-rows: 1fr; }
+.collapse[data-collapsed] { grid-template-rows: 0fr; }
+/* Negative margin + padding keeps focus rings visible inside the clipping box. */
+.collapse > .rows { min-height: 0; overflow: hidden; margin: -3px; padding: 3px; }
+.animate .collapse { transition: grid-template-rows var(--dur) var(--ease-out); }
+.animate .disclosure { transition: transform var(--dur) var(--ease-out), opacity var(--dur-fast) var(--ease); }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--color-label);
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease);
+}
+.row:hover { background: var(--color-fill-4); }
+.row[aria-current="page"] { background: var(--color-fill-2); }
+.rowIcon { color: var(--color-accent); width: 22px; text-align: center; }
+
+.footer { margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+
+/* ── Tab bar (phones) ──────────────────────────────── */
+.tabBar {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 10;
+  border-radius: var(--radius-full);
+  background: var(--material-bar);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: var(--shadow-md), inset 0 0 0 0.5px var(--color-separator);
+}
+.tabs { display: flex; margin: 0; padding: 4px; }
+.tabs > li { flex: 1; }
+.tab {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 6px 0 5px;
+  border-radius: var(--radius-full);
+  color: var(--color-label-2);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+.tab[aria-current="page"] { color: var(--color-accent); background: var(--color-fill-3); }
+.tabLabel { font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: 0.01em; }

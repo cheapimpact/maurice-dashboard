@@ -1,0 +1,65 @@
+/* Rows span the card edge to edge; hairline separators start where the text starts. */
+.list { display: grid; margin: 0 -20px; }
+
+.item {
+  --inset: 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 12px;
+  min-width: 0;
+}
+.withTile { --inset: 66px; }
+.item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: var(--inset);
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-separator);
+  transform: scaleY(0.5);
+  transform-origin: bottom;
+}
+
+.row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px 8px 10px 20px;
+  color: inherit;
+  text-decoration: none;
+}
+.interactive { cursor: pointer; }
+.interactive::before { border-radius: 0; }
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--tint);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.tile :global(.material-symbols-rounded) { font-size: 19px !important; }
+
+.text { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.overline { color: var(--color-label-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.headline { overflow-wrap: anywhere; }
+.supporting { color: var(--color-label-2); overflow-wrap: anywhere; }
+.chevron { color: var(--color-label-3); }
+.trailing { display: flex; align-items: center; gap: 2px; color: var(--color-label-2); }
+
+/* With a mouse, row buttons appear on hover/focus, like macOS lists. Touch screens always show them. */
+@media (hover: hover) {
+  .trailing { opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+  .item:hover .trailing,
+  .item:focus-within .trailing,
+  .trailing.pinned { opacity: 1; }
+}

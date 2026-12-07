@@ -1,0 +1,26 @@
+/* Grouped-style cards: white on the gray grouped background, no borders. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  color: var(--color-label);
+  text-decoration: none;
+  background: var(--color-surface);
+}
+.filled { box-shadow: none; }
+.elevated { box-shadow: var(--shadow-md); }
+.outlined { background: transparent; box-shadow: inset 0 0 0 1px var(--color-separator); }
+
+.clickable {
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.clickable::before { display: none; }
+.clickable:active { transform: scale(0.98); opacity: 1; }
+
+.header { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.headerText { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.subtitle { color: var(--color-label-2); text-wrap: pretty; }

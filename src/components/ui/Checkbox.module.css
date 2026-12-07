@@ -1,0 +1,49 @@
+/* Round check like Apple Reminders. */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.target {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.target::before { display: none; }
+
+.box {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1.5px solid var(--color-label-3);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.box:active { transform: scale(0.9); }
+.box:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-accent) 55%, transparent); outline-offset: 2px; }
+.box:checked { border-color: var(--color-accent); background: var(--color-accent); }
+.box:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2px solid var(--color-on-accent);
+  border-bottom: 2px solid var(--color-on-accent);
+  transform: rotate(-45deg);
+}
+
+.text { display: grid; gap: 2px; min-width: 0; }
+.label { line-height: 22px; overflow-wrap: anywhere; transition: color var(--dur) var(--ease); }
+.supporting { color: var(--color-label-2); }
+.row:has(.box:checked) .label { color: var(--color-label-2); }

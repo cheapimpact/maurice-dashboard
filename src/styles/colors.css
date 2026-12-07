@@ -1,0 +1,55 @@
+/*
+ * Apple-style semantic colors (after the HIG system colors), each written once as
+ * light-dark(light, dark). The theme toggle only switches `color-scheme`.
+ * Light values are tuned slightly darker where needed so small text keeps 4.5:1 contrast.
+ */
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  --color-accent: light-dark(#0071e3, #0a84ff);
+  --color-on-accent: #ffffff;
+  --color-accent-soft: light-dark(rgb(0 113 227 / 0.1), rgb(10 132 255 / 0.2));
+
+  --color-bg: light-dark(#f2f2f7, #000000);
+  --color-surface: light-dark(#ffffff, #1c1c1e);
+  --color-surface-2: light-dark(#f2f2f7, #2c2c2e);
+  --color-elevated: light-dark(#ffffff, #2c2c2e);
+
+  --color-label: light-dark(#1d1d1f, #f5f5f7);
+  --color-label-2: light-dark(rgb(60 60 67 / 0.78), rgb(235 235 245 / 0.62));
+  --color-label-3: light-dark(rgb(60 60 67 / 0.45), rgb(235 235 245 / 0.32));
+
+  --color-separator: light-dark(rgb(60 60 67 / 0.18), rgb(84 84 88 / 0.55));
+  --color-border: light-dark(rgb(60 60 67 / 0.36), rgb(235 235 245 / 0.3));
+  --color-fill: light-dark(rgb(120 120 128 / 0.2), rgb(120 120 128 / 0.36));
+  --color-fill-2: light-dark(rgb(120 120 128 / 0.16), rgb(120 120 128 / 0.32));
+  --color-fill-3: light-dark(rgb(118 118 128 / 0.12), rgb(118 118 128 / 0.24));
+  --color-fill-4: light-dark(rgb(116 116 128 / 0.08), rgb(118 118 128 / 0.18));
+
+  --color-red: light-dark(#ff3b30, #ff453a);
+  --color-orange: light-dark(#ff9500, #ff9f0a);
+  --color-yellow: light-dark(#ffcc00, #ffd60a);
+  --color-green: light-dark(#34c759, #30d158);
+  --color-teal: light-dark(#30b0c7, #40c8e0);
+  --color-blue: light-dark(#007aff, #0a84ff);
+  --color-indigo: light-dark(#5856d6, #5e5ce6);
+  --color-purple: light-dark(#af52de, #bf5af2);
+  --color-pink: light-dark(#ff2d55, #ff375f);
+  --color-gray: light-dark(#8e8e93, #8e8e93);
+  /* Selected segment of a segmented control */
+  --color-segment: light-dark(#ffffff, #636366);
+  /* Received message bubble (Maurice's briefing) */
+  --color-bubble: light-dark(#e9e9eb, #323236);
+  /* Red for small text (deadline labels), readable on both surfaces */
+  --color-red-text: light-dark(#d70015, #ff6961);
+  /* Orange for small text (due today, priority marks) */
+  --color-orange-text: light-dark(#c93400, #ffb340);
+
+  /* Translucent "materials" for bars that sit over scrolling content */
+  --material-bar: light-dark(rgb(250 250 252 / 0.72), rgb(30 30 32 / 0.72));
+  --material-sidebar: light-dark(rgb(236 236 241 / 0.7), rgb(28 28 30 / 0.72));
+  --tooltip-bg: light-dark(rgb(29 29 31 / 0.92), rgb(58 58 60 / 0.96));
+  --tooltip-text: #ffffff;
+}

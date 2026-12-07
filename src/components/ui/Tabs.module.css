@@ -1,0 +1,42 @@
+.scroller {
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: -16px;
+  padding-inline: 16px;
+}
+.scroller::-webkit-scrollbar { display: none; }
+
+.track {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--color-fill-3);
+}
+
+.segment {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: var(--color-label);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--dur) var(--ease-out);
+}
+.segment:hover { background: var(--color-fill-4); }
+.segment[aria-current="page"],
+.segment[aria-pressed="true"] {
+  background: var(--color-segment);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04);
+}
+
+/* Full-width variant: segments share the width equally. */
+.full { display: flex; width: 100%; }
+.full > .segment { flex: 1; }
