@@ -1,0 +1,100 @@
+.muted { color: var(--color-label-2); text-wrap: pretty; }
+.prose { color: var(--color-label-2); text-wrap: pretty; }
+.form { display: grid; gap: 16px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.startRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ── Topic sheet ─────────────────────────────────────── */
+.sources { display: grid; gap: 4px; margin: 0; padding-left: 18px; list-style: disc; }
+.sheetActions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ── Exam ────────────────────────────────────────────── */
+.exam { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 760px; }
+.examBar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
+.timer {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-fill-3);
+  font: 600 20px/24px var(--font-rounded);
+}
+.timerLow { color: var(--color-red-text); background: color-mix(in srgb, var(--color-red) 14%, transparent); }
+
+.prompt { white-space: pre-line; text-wrap: pretty; overflow-wrap: anywhere; }
+.options { display: grid; gap: 8px; }
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-fill-4);
+  text-align: start;
+  cursor: pointer;
+}
+.option > :last-child { padding-top: 2px; overflow-wrap: anywhere; }
+.option[aria-checked="true"] { background: var(--color-accent-soft); box-shadow: inset 0 0 0 1.5px var(--color-accent); }
+.letter {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-fill-2);
+  font-weight: 600;
+}
+.option[aria-checked="true"] .letter { background: var(--color-accent); color: var(--color-on-accent); }
+
+.examNav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.gridHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.numbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
+.number {
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--color-fill-4);
+  color: var(--color-label-2);
+  cursor: pointer;
+}
+.answered { background: var(--color-fill-2); color: var(--color-label); font-weight: 600; }
+.flagged { background: color-mix(in srgb, var(--color-orange) 22%, transparent); color: var(--color-orange-text); }
+.number[aria-current="step"] { box-shadow: inset 0 0 0 2px var(--color-accent); color: var(--color-accent); }
+
+/* ── Result review ───────────────────────────────────── */
+.review { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.reviewItem { display: grid; gap: 6px; padding: 14px 0; }
+.reviewItem + .reviewItem { border-top: 0.5px solid var(--color-separator); }
+.reviewOptions { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.reviewOption { display: flex; align-items: flex-start; gap: 6px; }
+.reviewOption > :first-child { margin-top: 1px; }
+.right > :first-child { color: var(--color-green); }
+.wrong { color: var(--color-red-text); }
+.explanation { padding: 8px 12px; border-radius: var(--radius-xs); background: var(--color-fill-4); text-wrap: pretty; }
+.source { color: var(--color-label-2); font-style: italic; }
+
+/* ── Add question ────────────────────────────────────── */
+.optionFields { display: grid; gap: 8px; }
+
+/* ── Flashcards ──────────────────────────────────────── */
+.cardTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.face {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-height: 180px;
+  padding: 8px 0;
+  text-align: center;
+  text-wrap: pretty;
+}
+.front { overflow-wrap: anywhere; }
+.back { padding-top: 12px; border-top: 0.5px solid var(--color-separator); overflow-wrap: anywhere; }
+.drillActions { display: flex; justify-content: center; gap: 8px; }
+.drillActions > * { min-width: 140px; justify-content: center; }
+
+@media (max-width: 480px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .drillActions > * { flex: 1; min-width: 0; }
+}

@@ -10,6 +10,10 @@ import { Release } from "./craft/Release";
 import { Research } from "./craft/Research";
 import { ScriptVo } from "./craft/ScriptVo";
 import { StyleGuide } from "./craft/StyleGuide";
+import { Flashcards } from "./study/Flashcards";
+import { Plan } from "./study/Plan";
+import { Topics } from "./study/Topics";
+import { Tryout } from "./study/Tryout";
 import { Satu } from "./work/satu/Satu";
 import { Scanner } from "./work/scanner/Scanner";
 import { WorkCalendar } from "./work/WorkCalendar";
@@ -28,5 +32,9 @@ export const FEATURES = {
   "body/board": Board,
   "body/weight": Weight,
   "body/races": RunEvents,
+  "study/plan": Plan,
+  "study/topics": Topics,
+  "study/tryout": Tryout,
+  "study/flashcards": Flashcards,
   "automation/launchers": Launchers,
 } satisfies Record<SubKey, ComponentType>;

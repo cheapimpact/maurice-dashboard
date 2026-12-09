@@ -30,6 +30,7 @@ const KIND_ICON: Record<RecordKind, IconName> = {
   video: "movie",
   goal: "flag",
   race: "directions_run",
+  study: "school",
 };
 const WEIGHT = /^(\d{2,3}(?:[.,]\d{1,2})?)\s*(?:kg)?$/i;
 
