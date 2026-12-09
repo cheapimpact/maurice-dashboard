@@ -20,6 +20,7 @@ type DialogProps = {
 /** iOS-style sheet on top of the native <dialog> (focus trap, Esc and backdrop come for free). */
 export function Dialog({ open, onClose, headline, onSubmit, submitLabel = "Save", children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const closingQuietly = useRef(false);
   const isForm = Boolean(onSubmit);
 
   useEffect(() => {
@@ -31,7 +32,19 @@ export function Dialog({ open, onClose, headline, onSubmit, submitLabel = "Save"
       if (isForm) dialog.querySelector<HTMLElement>("input:not([type=hidden]), textarea, select")?.focus();
     }
     if (!open && dialog.open) dialog.close();
+    // Also runs when Next.js keeps a page you left mounted but hidden (React Activity): a modal left open
+    // there would make the new page inert. Close it without reporting a close; it reopens if you come back.
+    return () => {
+      if (!dialog.open) return;
+      closingQuietly.current = true;
+      dialog.close();
+    };
   }, [open, isForm]);
+
+  function handleClose() {
+    if (closingQuietly.current) closingQuietly.current = false;
+    else onClose();
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,7 +74,7 @@ export function Dialog({ open, onClose, headline, onSubmit, submitLabel = "Save"
   );
 
   return (
-    <dialog ref={ref} className={s.dialog} onClose={onClose} onClick={(e) => e.target === ref.current && onClose()}>
+    <dialog ref={ref} className={s.dialog} onClose={handleClose} onClick={(e) => e.target === ref.current && onClose()}>
       {onSubmit ? (
         <form className={s.sheet} onSubmit={handleSubmit}>
           {header}

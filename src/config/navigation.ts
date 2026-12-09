@@ -42,6 +42,18 @@ export const SECTIONS = [
     ],
   },
   {
+    slug: "study",
+    label: "Study",
+    icon: "school",
+    description: "UPKP exam prep: syllabus, tryouts and flashcards",
+    subs: [
+      { slug: "plan", label: "Plan", icon: "flag", description: "Your level, exam date, targets and what to study next" },
+      { slug: "topics", label: "Topics", icon: "topic", description: "The UPKP syllabus with your status and notes" },
+      { slug: "tryout", label: "Tryout", icon: "quiz", description: "Timed practice tests, scored like the real one" },
+      { slug: "flashcards", label: "Flashcards", icon: "style", description: "Facts to know by heart, spaced out" },
+    ],
+  },
+  {
     slug: "automation",
     label: "Automation",
     icon: "bolt",

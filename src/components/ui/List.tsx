@@ -26,9 +26,11 @@ type ListItemProps = {
   pinTrailing?: boolean;
   href?: string;
   external?: boolean;
+  /** Makes the row a button (e.g. to open a sheet) when it has no href. */
+  onClick?: () => void;
 };
 
-export function ListItem({ headline, supporting, overline, leading, tint, trailing, pinTrailing, href, external }: ListItemProps) {
+export function ListItem({ headline, supporting, overline, leading, tint, trailing, pinTrailing, href, external, onClick }: ListItemProps) {
   const body = (
     <>
       {leading && (
@@ -41,13 +43,13 @@ export function ListItem({ headline, supporting, overline, leading, tint, traili
         <span className={cx("text-body", s.headline)}>{headline}</span>
         {supporting && <span className={cx("text-subheadline", s.supporting)}>{supporting}</span>}
       </span>
-      {href && !trailing && <Icon name={external ? "open_in_new" : "chevron_right"} size={18} className={s.chevron} />}
+      {(href || onClick) && !trailing && <Icon name={external ? "open_in_new" : "chevron_right"} size={18} className={s.chevron} />}
     </>
   );
   return (
     <li className={cx(s.item, Boolean(leading) && s.withTile)}>
-      {href ? (
-        <Pressable href={href} external={external} className={cx("state-layer", s.row, s.interactive)}>
+      {href || onClick ? (
+        <Pressable href={href} external={external} onClick={onClick} className={cx("state-layer", s.row, s.interactive)}>
           {body}
         </Pressable>
       ) : (

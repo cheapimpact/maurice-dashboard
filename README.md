@@ -1,6 +1,6 @@
 # Maurice
 
-A personal-secretary dashboard: **Work · Craft · Body**. Maurice (an aye-aye from Madagascar) greets you on Home with a rundown of what matters today.
+A personal-secretary dashboard: **Work · Craft · Body · Study**. Maurice (an aye-aye from Madagascar) greets you on Home with a rundown of what matters today.
 Next.js 16 (App Router) + React 19, Apple-style (HIG) look: a macOS sidebar with collapsible groups on desktop, an iOS tab bar on phones, light and dark mode.
 
 ```
@@ -11,7 +11,7 @@ npm run avatar   # re-crop Maurice's face from assets/maurice-source.webp into t
 
 ## Features
 
-- **Ctrl/⌘ K**: search every page and record (work entries, SPKTNP letters, videos, goals, races), or type to add a video idea, a goal, a work log, or a weight like `72.4`.
+- **Ctrl/⌘ K**: search every page and record (work entries, SPKTNP letters, videos, goals, races, UPKP topics), or type to add a video idea, a goal, a work log, or a weight like `72.4`.
 - **Boards** (Video Production, Body board): drag cards to move or reorder them (long-press on touch), or focus a card and use Alt+arrow keys.
   Click a card for its details: notes, due date, priority (`!`, `!!`, `!!!`), tags and subtasks. Quick add at the bottom of a column takes `#tags`.
   Search and tag chips filter the board; click a column's count to set a WIP limit. A card's sheet has its own link (`#card=<id>`).
@@ -27,6 +27,15 @@ npm run avatar   # re-crop Maurice's face from assets/maurice-source.webp into t
   Handwritten parts (the numbers and the day) are shown next to a crop of the scan to check, and rows 1–8 are checked
   against Jumlah Tagihan. Saved letters stay in the browser: copy the table to paste into Excel/Sheets, or download a CSV.
   The template lives in `src/features/work/scanner/spktnp.ts`.
+- **Study** (UPKP, the Kemenkeu exam that adjusts a PNS's rank to a new diploma):
+  - *Plan*: your level (IV, V, VI) and exam date, latest tryout scores against the targets, topics to focus on next, links to the KLC e-learning.
+    The exam date shows up in Ctrl/⌘ K and the reminders.
+  - *Topics*: the syllabus (Tes Potensi, the five TSKKWK topics, Psikotes); each topic has a status, your notes and the rules to read.
+  - *Tryout*: timed practice, one question per screen with a number grid like the CAT. Tes Potensi is scored 200–800, TSKKWK 0–100.
+    Review wrong answers with explanations, retry just those, and add your own questions next to the starter set.
+  - *Flashcards*: spaced repetition (missed cards return the same day, known ones after 1, 3, 7, 14, 30 days); add your own cards.
+  The starter questions and cards (`src/features/study/bank.ts`) are written for Maurice and cite their source rule;
+  passing grades and the syllabus come from public UPKP info and prep sites, so check BPPK's announcement for each round.
 
 ## Adding a menu
 
