@@ -11,7 +11,7 @@ export const ICONS = [
   "monitor_weight", "movie", "notifications", "open_in_new", "palette", "play_arrow", "restart_alt",
   "schedule", "search", "settings", "today", "trending_down", "trending_flat", "trending_up",
   "upload", "upload_file", "verified", "view_kanban", "warning", "work",
-  "account_balance", "cancel", "check_circle", "neurology", "psychology", "quiz",
+  "account_balance", "cancel", "check_circle", "cookie", "neurology", "psychology", "quiz",
   "radio_button_unchecked", "school", "style", "timelapse", "timer", "topic",
 ] as const;
 

@@ -7,7 +7,7 @@ import w from "@/components/widgets/widgets.module.css";
 import { cx } from "@/lib/cx";
 import { formatDate } from "@/lib/date";
 import type { TryoutResult } from "./data";
-import { LETTERS, LEVELS, MINUTES_PER_QUESTION, testOf, topicOf, type Level, type Question } from "./upkp";
+import { LETTERS, LEVELS, MINUTES_PER_QUESTION, kindOf, topicOf, type Level, type Question } from "./upkp";
 import s from "./Study.module.css";
 
 type Filter = "wrong" | "all";
@@ -27,8 +27,8 @@ type ResultProps = {
 /** Score, per-topic breakdown and a review of every question with its explanation. */
 export function Result({ result, byId, level, onRetry, onClose }: ResultProps) {
   const [filter, setFilter] = useState<Filter>("wrong");
-  const test = testOf(result.test);
-  const target = level ? LEVELS[level].targets[result.test] : null;
+  const test = kindOf(result.test);
+  const target = level && result.test !== "snack" ? LEVELS[level].targets[result.test] : null;
 
   const rows = result.questionIds
     .map((id, i) => ({ question: byId.get(id), answer: result.answers[i], number: i + 1 }))
@@ -64,7 +64,13 @@ export function Result({ result, byId, level, onRetry, onClose }: ResultProps) {
           label={result.topic ? `${test.short} · ${topicOf(result.topic)?.label}` : test.short}
           value={result.score}
           supporting={
-            target === null ? `Scale ${result.test === "tp" ? "200–800" : "0–100"}` : result.score >= target ? `Target ${target} met` : `${target - result.score} below target ${target}`
+            result.test === "snack"
+              ? "Scale 0–100 · practice, not counted on Plan"
+              : target === null
+                ? `Scale ${result.test === "tp" ? "200–800" : "0–100"}`
+                : result.score >= target
+                  ? `Target ${target} met`
+                  : `${target - result.score} below target ${target}`
           }
         />
         <StatCard icon="check_circle" tint="green" label="Right" value={`${result.correct}/${result.total}`} supporting={formatDate(result.date, "medium")} />

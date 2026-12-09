@@ -9,13 +9,16 @@ import { formatDate, toISODate } from "@/lib/date";
 import { showToast } from "@/lib/toast";
 import { setHash, useHash } from "@/lib/urlHash";
 import { STARTER_QUESTIONS } from "./bank";
-import { SESSION_KEY, SESSION_SEED, usePlan, useQuestions, useResults, type TryoutResult, type TryoutSession } from "./data";
+import { SESSION_KEY, SESSION_SEED, knownRight, usePlan, useQuestions, useResults, type TryoutResult, type TryoutSession } from "./data";
 import { Exam } from "./Exam";
 import { Result } from "./Result";
 import {
   LETTERS,
   MINUTES_PER_QUESTION,
+  SNACK,
   TOPICS,
+  kindOf,
+  pickSnack,
   scoreFor,
   shuffle,
   testOf,
@@ -23,6 +26,7 @@ import {
   topicsOf,
   type Question,
   type ScoredTest,
+  type TryoutKind,
 } from "./upkp";
 import s from "./Study.module.css";
 
@@ -42,7 +46,7 @@ export function Tryout() {
   const [plan] = usePlan();
   const [reviewing, setReviewing] = useState<string | null>(null);
 
-  function start(test: ScoredTest, topic: string | null, questionIds: readonly string[]) {
+  function start(test: TryoutKind, topic: string | null, questionIds: readonly string[]) {
     const startedAt = Date.now();
     setReviewing(null);
     setSession({
@@ -106,10 +110,37 @@ export function Tryout() {
 
   return (
     <div className={w.stack}>
+      <Snack
+        count={Math.min(SNACK.count, all.length)}
+        last={results.findLast((result) => result.test === "snack")}
+        onStart={() => start("snack", null, pickSnack(all, knownRight(results, byId)))}
+      />
       <Setup questions={all} onStart={start} />
-      <History results={results} onOpen={setReviewing} onDelete={(r) => remove(r.id, `${testOf(r.test).short} tryout`)} />
+      <History
+        results={results}
+        onOpen={setReviewing}
+        onDelete={(r) => remove(r.id, r.test === "snack" ? "snack test" : `${testOf(r.test).short} tryout`)}
+      />
       <Bank />
     </div>
+  );
+}
+
+/** A quick round across every topic for a spare ten minutes, leaning on what you haven't got right yet. */
+function Snack({ count, last, onStart }: { count: number; last: TryoutResult | undefined; onStart: () => void }) {
+  const lastScore = last ? ` · last score ${last.score}` : "";
+  return (
+    <Card>
+      <CardHeader
+        title="Snack test"
+        subtitle={`${count} questions from every topic, new ones first · ${count * MINUTES_PER_QUESTION} min${lastScore}`}
+        action={
+          <Button icon="play_arrow" disabled={count === 0} onClick={onStart}>
+            Start
+          </Button>
+        }
+      />
+    </Card>
   );
 }
 
@@ -175,7 +206,7 @@ function History({ results, onOpen, onDelete }: { results: readonly TryoutResult
       ) : (
         <List>
           {[...results].reverse().map((result) => {
-            const test = testOf(result.test);
+            const test = kindOf(result.test);
             return (
               <ListItem
                 key={result.id}

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { Button, Card, Dialog, IconButton } from "@/components/ui";
 import { cx } from "@/lib/cx";
 import type { TryoutSession } from "./data";
-import { LETTERS, testOf, topicOf, type Question } from "./upkp";
+import { LETTERS, kindOf, topicOf, type Question } from "./upkp";
 import s from "./Study.module.css";
 
 /** Whole seconds since the epoch, re-rendering once a second (null before the browser takes over). */
@@ -52,6 +52,25 @@ export function Exam({ session, questions, onChange, onFinish }: ExamProps) {
   const pick = (option: number) => onChange({ answers: answers.map((a, i) => (i === current ? option : a)) });
   const toggleFlag = () => onChange({ flagged: flagged.map((f, i) => (i === current ? !f : f)) });
   const finish = () => (unanswered > 0 ? setConfirming(true) : end(Date.now()));
+  const what = session.test === "snack" ? "snack test" : "tryout";
+
+  // On a keyboard: A–E (or 1–5) answers, ← → moves, F marks “not sure”. Typing in a field or a dialog is left alone.
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      if (confirming || event.metaKey || event.ctrlKey || event.altKey || target?.closest("input, textarea, select, dialog")) return;
+      const key = event.key.toLowerCase();
+      const option = Math.max(LETTERS.indexOf(key.toUpperCase() as (typeof LETTERS)[number]), "12345".indexOf(key));
+      if (key.length === 1 && option >= 0 && option < question.options.length) pick(option);
+      else if (event.key === "ArrowLeft") go(current - 1);
+      else if (event.key === "ArrowRight") go(current + 1);
+      else if (key === "f") toggleFlag();
+      else return;
+      event.preventDefault();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   return (
     <div className={s.exam}>
@@ -61,7 +80,7 @@ export function Exam({ session, questions, onChange, onFinish }: ExamProps) {
             Question {current + 1} of {questions.length}
           </p>
           <p className={cx("text-footnote", s.muted)}>
-            {testOf(session.test).short} · {topicOf(question.topic)?.label}
+            {kindOf(session.test).short} · {topicOf(question.topic)?.label}
           </p>
         </div>
         <span
@@ -82,6 +101,7 @@ export function Exam({ session, questions, onChange, onFinish }: ExamProps) {
               type="button"
               role="radio"
               aria-checked={answers[current] === i}
+              aria-keyshortcuts={`${LETTERS[i]} ${i + 1}`}
               className={cx("state-layer", s.option)}
               onClick={() => pick(i)}
             >
@@ -109,7 +129,7 @@ export function Exam({ session, questions, onChange, onFinish }: ExamProps) {
             {questions.length - unanswered} answered · {flagged.filter(Boolean).length} not sure
           </p>
           <Button variant="text" onClick={finish}>
-            Finish tryout
+            Finish {what}
           </Button>
         </div>
         <nav aria-label="Questions" className={s.numbers}>
@@ -126,6 +146,7 @@ export function Exam({ session, questions, onChange, onFinish }: ExamProps) {
             </button>
           ))}
         </nav>
+        <p className={cx("text-footnote", s.muted, s.keys)}>Keys: A–E to answer · ← → to move · F for not sure</p>
       </Card>
 
       <Dialog

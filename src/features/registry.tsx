@@ -11,6 +11,7 @@ import { Research } from "./craft/Research";
 import { ScriptVo } from "./craft/ScriptVo";
 import { StyleGuide } from "./craft/StyleGuide";
 import { Flashcards } from "./study/Flashcards";
+import { Materials } from "./study/Materials";
 import { Plan } from "./study/Plan";
 import { Topics } from "./study/Topics";
 import { Tryout } from "./study/Tryout";
@@ -32,6 +33,7 @@ export const FEATURES = {
   "body/races": RunEvents,
   "study/plan": Plan,
   "study/topics": Topics,
+  "study/materials": Materials,
   "study/tryout": Tryout,
   "study/flashcards": Flashcards,
   "automation/launchers": Launchers,
