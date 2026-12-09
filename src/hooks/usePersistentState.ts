@@ -106,21 +106,22 @@ export function useCollection<T extends { id: string }>(key: string, seed: reado
 
 /* ── Backup ─────────────────────────────────────────────── */
 
-export type Backup = { app: "maurice"; version: 1; exportedAt: string; data: Record<string, unknown> };
+/** `scope` marks a partial backup (e.g. "study."): it holds, and restores, only keys under that prefix. */
+export type Backup = { app: "maurice"; version: 1; exportedAt: string; scope?: string; data: Record<string, unknown> };
 
-/** Every stored value, keyed without the prefix. */
-export function exportData(): Backup {
+/** Every stored value (or only those under `scope`), keyed without the prefix. */
+export function exportData(scope = ""): Backup {
   const data: Record<string, unknown> = {};
   for (let i = 0; i < window.localStorage.length; i++) {
     const key = window.localStorage.key(i);
-    if (!key?.startsWith(PREFIX)) continue;
+    if (!key?.startsWith(PREFIX + scope)) continue;
     try {
       data[key.slice(PREFIX.length)] = JSON.parse(window.localStorage.getItem(key) ?? "null");
     } catch {
       // Skip a corrupt entry rather than failing the whole backup.
     }
   }
-  return { app: "maurice", version: 1, exportedAt: new Date().toISOString(), data };
+  return { app: "maurice", version: 1, exportedAt: new Date().toISOString(), ...(scope && { scope }), data };
 }
 
 export function isBackup(value: unknown): value is Backup {
@@ -128,11 +129,16 @@ export function isBackup(value: unknown): value is Backup {
   return backup?.app === "maurice" && typeof backup.data === "object" && backup.data !== null;
 }
 
-/** Replaces everything stored with the backup's data, then tells every widget to re-read. */
-export function importData(backup: Backup) {
+/**
+ * Replaces what's stored with the backup's data, then tells every widget to re-read. Only keys under
+ * `scope` are touched (default: the backup's own scope), so a Study-only backup leaves everything else alone.
+ */
+export function importData(backup: Backup, scope = backup.scope ?? "") {
   const existing = Array.from({ length: window.localStorage.length }, (_, i) => window.localStorage.key(i));
-  for (const key of existing) if (key?.startsWith(PREFIX)) window.localStorage.removeItem(key);
-  for (const [key, value] of Object.entries(backup.data)) window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
+  for (const key of existing) if (key?.startsWith(PREFIX + scope)) window.localStorage.removeItem(key);
+  for (const [key, value] of Object.entries(backup.data)) {
+    if (key.startsWith(scope)) window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
+  }
   cache.clear();
   window.dispatchEvent(new CustomEvent(EVENT));
 }

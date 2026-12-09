@@ -2,7 +2,7 @@
 
 import { Button, Card, CardHeader, Dialog, FieldGroup, Icon, List, ListItem, Segmented, TextArea, type IconName, type Tint } from "@/components/ui";
 import w from "@/components/widgets/widgets.module.css";
-import { hrefFor } from "@/config/navigation";
+import { hrefFor } from "@/config/menu";
 import { setHash, useHash } from "@/lib/urlHash";
 import { EMPTY_NOTE, STATUSES, useCards, useQuestions, useTopicAccuracy, useTopicNotes, type TopicStatus } from "./data";
 import { TESTS, topicOf, topicsOf } from "./upkp";

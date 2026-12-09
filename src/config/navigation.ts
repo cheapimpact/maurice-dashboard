@@ -1,4 +1,8 @@
-import type { IconName, NavGroup, NavItem } from "@/components/ui";
+import type { NavGroup, NavItem } from "@/components/ui";
+import { subHref, subNavItems, type Section, type SubMenu } from "./menu";
+import { STUDY } from "./study";
+
+export { hrefFor, subHref, subNavItems } from "./menu";
 
 /**
  * The whole menu tree. To add a menu: add an entry here, then register its screen in
@@ -41,18 +45,7 @@ export const SECTIONS = [
       { slug: "races", label: "Races", icon: "event", description: "Upcoming races around Jabodetabek" },
     ],
   },
-  {
-    slug: "study",
-    label: "Study",
-    icon: "school",
-    description: "UPKP exam prep: syllabus, tryouts and flashcards",
-    subs: [
-      { slug: "plan", label: "Plan", icon: "flag", description: "Your level, exam date, targets and what to study next" },
-      { slug: "topics", label: "Topics", icon: "topic", description: "The UPKP syllabus with your status and notes" },
-      { slug: "tryout", label: "Tryout", icon: "quiz", description: "Timed practice tests, scored like the real one" },
-      { slug: "flashcards", label: "Flashcards", icon: "style", description: "Facts to know by heart, spaced out" },
-    ],
-  },
+  STUDY,
   {
     slug: "automation",
     label: "Automation",
@@ -64,9 +57,6 @@ export const SECTIONS = [
   },
 ] as const satisfies readonly Section[];
 
-type SubMenu = { slug: string; label: string; icon: IconName; description: string };
-type Section = SubMenu & { subs: readonly SubMenu[] };
-
 export type SectionConfig = (typeof SECTIONS)[number];
 export type SubKey = {
   [S in SectionConfig as S["slug"]]: `${S["slug"]}/${S["subs"][number]["slug"]}`;
@@ -74,9 +64,6 @@ export type SubKey = {
 
 export const HOME: NavItem = { href: "/", label: "Home", icon: "home" };
 
-export const subHref = (section: Section, sub: SubMenu) => `/${section.slug}/${sub.slug}`;
-/** Type-checked link to a screen, e.g. hrefFor("body/weight"). */
-export const hrefFor = (key: SubKey) => `/${key}`;
 /** A section with a single sub menu links straight to it (no overview page in between). */
 export const sectionHref = (section: Section) =>
   section.subs.length === 1 ? subHref(section, section.subs[0]) : `/${section.slug}`;
@@ -92,10 +79,6 @@ export function findSection(slug: string): SectionConfig | undefined {
 
 export function findSub(section: SectionConfig, slug: string): SubMenu | undefined {
   return (section.subs as readonly SubMenu[]).find((sub) => sub.slug === slug);
-}
-
-export function subNavItems(section: SectionConfig): NavItem[] {
-  return section.subs.map((sub) => ({ href: subHref(section, sub), label: sub.label, icon: sub.icon }));
 }
 
 /** Desktop sidebar: Home on top, then one group per section listing its sub menus. */

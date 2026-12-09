@@ -16,6 +16,8 @@
 # next.js
 /.next/
 /out/
+/upkp/.next/
+/upkp/out/
 
 # production
 /build

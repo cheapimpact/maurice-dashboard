@@ -7,6 +7,9 @@ import { addDays, type ISODate } from "@/lib/date";
  * year's BPPK announcement, rules and passing grades can change.
  */
 
+/** Every Study value is stored under this key prefix, so Study can be backed up on its own. */
+export const STORAGE_SCOPE = "study.";
+
 export type TestId = "tp" | "tskkwk" | "psikotes";
 /** Tests with right answers, so they can be drilled and scored. */
 export type ScoredTest = Exclude<TestId, "psikotes">;
