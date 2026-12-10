@@ -6,6 +6,18 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "upkp",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:upkp"],
+      "port": 3002
+    },
+    {
+      "name": "upkp-build",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview:upkp"],
+      "port": 3003
     }
   ]
 }

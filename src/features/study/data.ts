@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { useCollection, usePersistentState } from "@/hooks/usePersistentState";
 import type { ISODate } from "@/lib/date";
 import { STARTER_CARDS, STARTER_QUESTIONS } from "./bank";
-import type { CardState, Flashcard, Level, Question, ScoredTest } from "./upkp";
+import type { CardState, Flashcard, Level, Question, TryoutKind } from "./upkp";
 
 /* ── Plan ── */
 export type StudyPlan = { level: Level | null; examDate: ISODate | null };
@@ -34,7 +34,7 @@ export const REVIEWS_SEED: Readonly<Partial<Record<string, CardState>>> = {};
 
 /* ── Tryouts ── */
 export type TryoutSession = {
-  test: ScoredTest;
+  test: TryoutKind;
   /** Set when the tryout drills one topic. */
   topic: string | null;
   questionIds: readonly string[];
@@ -47,7 +47,7 @@ export type TryoutSession = {
 export type TryoutResult = {
   id: string;
   date: ISODate;
-  test: ScoredTest;
+  test: TryoutKind;
   topic: string | null;
   correct: number;
   total: number;
@@ -78,6 +78,13 @@ export function useCards() {
 export const useTopicNotes = () => usePersistentState<TopicNotes>(TOPICS_KEY, TOPICS_SEED);
 export const usePlan = () => usePersistentState<StudyPlan>(PLAN_KEY, PLAN_SEED);
 export const useResults = () => useCollection<TryoutResult>(RESULTS_KEY, RESULTS_SEED);
+
+/** Ids of the questions whose latest answer in a tryout was right. */
+export function knownRight(results: readonly TryoutResult[], byId: ReadonlyMap<string, Question>) {
+  const latest = new Map<string, boolean>();
+  for (const result of results) result.questionIds.forEach((id, i) => latest.set(id, byId.get(id)?.answer === result.answers[i]));
+  return new Set([...latest].filter(([, right]) => right).map(([id]) => id));
+}
 
 /** Right / asked per topic across every saved tryout. */
 export function useTopicAccuracy() {

@@ -2,9 +2,10 @@
 
 import { Button, Card, CardHeader, Dialog, FieldGroup, Icon, List, ListItem, Segmented, TextArea, type IconName, type Tint } from "@/components/ui";
 import w from "@/components/widgets/widgets.module.css";
-import { hrefFor } from "@/config/navigation";
+import { hrefFor } from "@/config/menu";
 import { setHash, useHash } from "@/lib/urlHash";
 import { EMPTY_NOTE, STATUSES, useCards, useQuestions, useTopicAccuracy, useTopicNotes, type TopicStatus } from "./data";
+import { MATERIALS } from "./library";
 import { TESTS, topicOf, topicsOf } from "./upkp";
 import s from "./Study.module.css";
 
@@ -99,8 +100,13 @@ function TopicSheet({ topicId, note, onChange, onClose }: SheetProps) {
           </ul>
         </FieldGroup>
       )}
-      {(questions > 0 || cards > 0) && (
+      {(MATERIALS[topic.id] || questions > 0 || cards > 0) && (
         <div className={s.sheetActions}>
+          {MATERIALS[topic.id] && (
+            <Button variant="tonal" icon="menu_book" href={`${hrefFor("study/materials")}#topic=${topic.id}`}>
+              Read the notes
+            </Button>
+          )}
           {questions > 0 && (
             <Button variant="tonal" icon="quiz" href={`${hrefFor("study/tryout")}#topic=${topic.id}`}>
               Practise {questions} questions

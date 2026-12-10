@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "avatar": "node scripts/generate-avatar.mjs"
+    "avatar": "node scripts/generate-avatar.mjs",
+    "dev:upkp": "next dev upkp --port 3002",
+    "build:upkp": "next build upkp && node scripts/upkp-precache.mjs",
+    "preview:upkp": "node scripts/serve-upkp.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

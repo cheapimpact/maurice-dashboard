@@ -42,9 +42,27 @@ npm run avatar   # re-crop Maurice's face from assets/maurice-source.webp into t
   The starter questions and cards (`src/features/study/bank.ts`) are written for Maurice and cite their source rule;
   passing grades and the syllabus come from public UPKP info and prep sites, so check BPPK's announcement for each round.
 
+## UPKP app (iPhone)
+
+The Study section also ships as its own small app in `upkp/`: Plan, Topics, Tryout and Flashcards only,
+installable from Safari and fully usable offline. It reuses the Study screens from `src/`, so a question
+added to the bank shows up in both.
+
+```bash
+npm run dev:upkp      # http://localhost:3002
+npm run build:upkp    # static site in upkp/out (works on any static host)
+npm run preview:upkp  # serve upkp/out at http://localhost:3003 to test offline
+```
+
+- `npm run build:upkp` also stamps `upkp/out/sw.js` with every file and a version, so the first visit caches
+  the whole app (about 2 MB) and a new build replaces the old cache.
+- To install: host `upkp/out` on HTTPS, open it in Safari on the iPhone, then Share → Add to Home Screen.
+- Progress lives on the phone. Settings → Backup there exports only Study data, and restoring a Study backup
+  in the dashboard replaces only Study data, so Work and Craft are never touched.
+
 ## Adding a menu
 
-1. Add an entry to `src/config/navigation.ts` (a new section or a new sub menu).
+1. Add an entry to `src/config/navigation.ts` (a new section or a new sub menu; Study lives in `src/config/study.ts`).
 2. Build its screen in `src/features/<section>/` and register it in `src/features/registry.tsx`.
    The build fails if a menu in the config has no screen.
 
@@ -57,12 +75,13 @@ Link to a screen with `hrefFor("body/weight")` so a typo is a type error.
 |---|---|
 | `src/components/ui/` | Apple-style primitives: Button, IconButton, Card, Chip, TextField/TextArea/SelectField/FieldGroup, Checkbox, Switch, List (inset grouped), Tabs & Segmented, Sidebar & TabBar, Dialog (sheet), Toaster, Icon, MauriceAvatar |
 | `src/components/widgets/` | Reusable widgets: `kanban/` (board, card sheet, pointer drag), Checklist, TodoList, EntryLog, MonthCalendar, LineChart, StatCard, NavCardGrid, EmptyState |
-| `src/components/layout/` | AppShell (mounts the toaster, settings, command bar and reminders once), PageHeader, Settings, ShellButtons |
+| `src/components/layout/` | Shell (sidebar, top bar, tab bar; shared with the UPKP app), AppShell (mounts the toaster, settings, command bar and reminders once), PageHeader, Settings, ShellButtons |
 | `src/features/` | One screen per menu, composed from widgets + seed data. `records.ts` turns every store into one searchable list (command bar, reminders, briefing). `home/useSummary.ts` feeds Maurice's briefing and the summary cards |
 | `src/hooks/` | `usePersistentState` / `useCollection` (localStorage; `remove` offers Undo), `useOverlay` (which sheet is open), `useToday`, `useHour` |
 | `src/lib/` | Date and number formatting (`en-GB`), toast store, backup, URL hash state, `chrome.ts` (server-only Chrome launcher), `cx` |
 | `src/styles/` | `colors.css` (Apple system colors, each written once with `light-dark()`), `tokens.css` (fonts, iOS type scale, radii, shadows, motion) |
-| `scripts/` | `generate-avatar.mjs` |
+| `upkp/` | The standalone UPKP app: its own layout, manifest and service worker (`public/sw.js`) |
+| `scripts/` | `generate-avatar.mjs`, `upkp-precache.mjs` (fills in the service worker's file list), `serve-upkp.mjs` |
 
 Card and icon colors use the system tints (`red`, `blue`, `purple`, …) via `tintStyle()` in `src/components/ui/tint.ts`.
 Icons come from a subset of Material Symbols Rounded; add a new icon to `src/components/ui/icons.ts` first.

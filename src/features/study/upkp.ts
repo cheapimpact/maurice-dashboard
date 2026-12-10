@@ -7,6 +7,9 @@ import { addDays, type ISODate } from "@/lib/date";
  * year's BPPK announcement, rules and passing grades can change.
  */
 
+/** Every Study value is stored under this key prefix, so Study can be backed up on its own. */
+export const STORAGE_SCOPE = "study.";
+
 export type TestId = "tp" | "tskkwk" | "psikotes";
 /** Tests with right answers, so they can be drilled and scored. */
 export type ScoredTest = Exclude<TestId, "psikotes">;
@@ -167,8 +170,36 @@ export const LETTERS = ["A", "B", "C", "D", "E"] as const;
 /** Tryout pace. BPPK doesn't publish the real one per question; a minute each is the usual CAT practice pace. */
 export const MINUTES_PER_QUESTION = 1;
 
-/** BPPK's conversion for Tes Potensi: share of right answers mapped onto 200–800. TSKKWK is a plain 0–100. */
-export function scoreFor(test: ScoredTest, correct: number, total: number) {
+/** What a tryout covers: one test, or a snack of random questions from every topic. */
+export type TryoutKind = ScoredTest | "snack";
+
+/** A quick mixed round between tasks. It mixes both tests, so it never counts as a test score on Plan. */
+export const SNACK = { short: "Snack test", icon: "cookie", tint: "green", count: 10 } as const satisfies Pick<Test, "short" | "icon" | "tint"> & { count: number };
+
+export const kindOf = (kind: TryoutKind) => (kind === "snack" ? SNACK : testOf(kind));
+
+/**
+ * A snack's questions: one from every topic, then the rest at random.
+ * Questions you haven't got right yet (new ones, or wrong last time) come before the ones you already know.
+ */
+export function pickSnack(questions: readonly Question[], knownRight: ReadonlySet<string>, count: number = SNACK.count) {
+  // Sort is stable, so the shuffle still decides the order within each group.
+  const ordered = shuffle(questions).sort((a, b) => Number(knownRight.has(a.id)) - Number(knownRight.has(b.id)));
+  const picked = new Set<Question>();
+  const topics = new Set<string>();
+  for (const question of ordered) {
+    if (picked.size < count && !topics.has(question.topic)) picked.add(question);
+    topics.add(question.topic);
+  }
+  for (const question of ordered) {
+    if (picked.size >= count) break;
+    picked.add(question);
+  }
+  return shuffle([...picked]).map((question) => question.id);
+}
+
+/** BPPK's conversion for Tes Potensi: share of right answers mapped onto 200–800. TSKKWK and snacks are a plain 0–100. */
+export function scoreFor(test: TryoutKind, correct: number, total: number) {
   const share = total ? correct / total : 0;
   return Math.round(test === "tp" ? share * 600 + 200 : share * 100);
 }

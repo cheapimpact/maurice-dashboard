@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The UPKP app's build output and generated files.
+    "upkp/.next/**",
+    "upkp/out/**",
+    "upkp/next-env.d.ts",
   ]),
 ]);
 

@@ -3,7 +3,7 @@
 import { Card, CardHeader, Icon, List, ListItem, SelectField, TextField } from "@/components/ui";
 import { EmptyState, StatCard } from "@/components/widgets";
 import w from "@/components/widgets/widgets.module.css";
-import { hrefFor } from "@/config/navigation";
+import { hrefFor } from "@/config/menu";
 import { usePersistentState } from "@/hooks/usePersistentState";
 import { useToday } from "@/hooks/useToday";
 import { formatDate, relativeDays } from "@/lib/date";
