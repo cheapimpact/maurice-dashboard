@@ -90,6 +90,22 @@
 .row > dd { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
 .points { display: grid; gap: 8px; margin: 0; padding-left: 20px; list-style: disc; text-wrap: pretty; }
 
+/* Read aloud: one row of controls; it stays in view while reading. */
+.listen { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-block: 14px; }
+.listenActive {
+  position: sticky;
+  top: 16px;
+  z-index: 4;
+  box-shadow: var(--shadow-md), inset 0 0 0 0.5px var(--color-separator);
+}
+.listenLine { flex: 1 1 120px; min-width: 0; color: var(--color-label-2); }
+.listenNote { flex-basis: 100%; color: var(--color-label-2); text-wrap: pretty; }
+.speed { flex: 0 0 auto; width: 280px; }
+.speed button { padding-inline: 6px; }
+/* Following along lands a section just below the controls. */
+.part { scroll-margin-top: 112px; }
+.speaking { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+
 /* ── Add question ────────────────────────────────────── */
 .optionFields { display: grid; gap: 8px; }
 
@@ -108,6 +124,15 @@
 .back { padding-top: 12px; border-top: 0.5px solid var(--color-separator); overflow-wrap: anywhere; }
 .drillActions { display: flex; justify-content: center; gap: 8px; }
 .drillActions > * { min-width: 140px; justify-content: center; }
+
+@media (max-width: 839px) {
+  .listenActive { top: 64px; }
+  .part { scroll-margin-top: 196px; }
+}
+
+@media (max-width: 600px) {
+  .speed { flex-basis: 100%; width: auto; }
+}
 
 @media (max-width: 480px) {
   .pair { grid-template-columns: minmax(0, 1fr); }

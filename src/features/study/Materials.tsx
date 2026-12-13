@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Button, Card, CardHeader, Icon, List, ListItem } from "@/components/ui";
 import w from "@/components/widgets/widgets.module.css";
 import { hrefFor } from "@/config/menu";
 import { cx } from "@/lib/cx";
+import { useSpeechState } from "@/lib/speech";
 import { setHash, useHash } from "@/lib/urlHash";
 import { useCards, useQuestions } from "./data";
+import { Listen, spokenParts } from "./Listen";
 import { MATERIALS, readingMinutes, type Material, type MaterialSection } from "./library";
 import { TESTS, TOPICS, testOf, topicOf, topicsOf, type TopicId } from "./upkp";
 import s from "./Study.module.css";
@@ -53,11 +55,26 @@ function Reading({ topicId, material }: { topicId: TopicId; material: Material }
   const questions = useQuestions().all.filter((q) => q.topic === topicId).length;
   const cards = useCards().all.filter((c) => c.topic === topicId).length;
   const next = WITH_NOTES[WITH_NOTES.findIndex((t) => t.id === topicId) + 1];
+  const spoken = useMemo(() => spokenParts(material), [material]);
+  const titles = useMemo(() => material.sections.map((section) => section.title), [material]);
+  const speaking = useSpeechState();
+  const part = speaking.status === "idle" ? null : (spoken[speaking.index]?.part ?? null);
 
   // Opening a topic (or the next one) starts at its top.
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, []);
+
+  // While reading aloud, the page follows along to each new section, unless you've scrolled away.
+  const shown = useRef<number | null>(null);
+  useEffect(() => {
+    const previous = shown.current;
+    shown.current = part;
+    if (part === null || previous === null || part === previous) return;
+    const from = document.querySelector(`[data-part="${previous}"]`);
+    const to = document.querySelector(`[data-part="${part}"]`);
+    if (from && to && onScreen(from) && !onScreen(to, true)) to.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [part]);
 
   return (
     <article className={cx(w.stack, s.reading)}>
@@ -68,17 +85,21 @@ function Reading({ topicId, material }: { topicId: TopicId; material: Material }
         <span className={cx("text-footnote", s.muted)}>{readingMinutes(material)} min read</span>
       </div>
 
-      <header className={s.readingHead}>
+      <header className={cx(s.readingHead, s.part)} data-part={-1}>
         <p className={cx("text-footnote", s.muted)}>{testOf(topic.test).label}</p>
         <h2 className="text-title-1">{topic.label}</h2>
         <p className={cx("text-body", s.prose)}>{material.intro}</p>
       </header>
 
-      {material.sections.map((section) => (
-        <Card key={section.title}>
-          <CardHeader title={section.title} subtitle={section.source} />
-          <SectionBody section={section} />
-        </Card>
+      <Listen spoken={spoken} titles={titles} />
+
+      {material.sections.map((section, i) => (
+        <section key={section.title} className={s.part} data-part={i}>
+          <Card className={cx(part === i && s.speaking)}>
+            <CardHeader title={section.title} subtitle={section.source} />
+            <SectionBody section={section} />
+          </Card>
+        </section>
       ))}
 
       <div className={s.sheetActions}>
@@ -103,6 +124,12 @@ function Reading({ topicId, material }: { topicId: TopicId; material: Material }
       </div>
     </article>
   );
+}
+
+/** Whether an element shows in the window; `top` asks whether its top edge does. */
+function onScreen(el: Element, top = false) {
+  const box = el.getBoundingClientRect();
+  return top ? box.top >= 0 && box.top < window.innerHeight : box.bottom > 0 && box.top < window.innerHeight;
 }
 
 function SectionBody({ section }: { section: MaterialSection }) {
